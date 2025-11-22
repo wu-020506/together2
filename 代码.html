@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>我想你了</title>
+  <style>
+    .popup {
+      position: absolute;
+      width: 220px;
+      height: 100px;
+      background-color: pink;
+      font-family: '楷体', serif;
+      font-size: 18px;
+      text-align: center;
+      line-height: 100px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  function createPopup() {
+    const popup = document.createElement('div');
+    popup.className = 'popup';
+    popup.textContent = '我想你了!';
+    document.body.appendChild(popup);
+
+    // 随机位置
+    const x = Math.random() * (window.innerWidth - 220);
+    const y = Math.random() * (window.innerHeight - 100);
+    popup.style.left = x + 'px';
+    popup.style.top = y + 'px';
+
+    // 可选：自动关闭
+    setTimeout(() => {
+      popup.remove();
+    }, 3000);
+  }
+
+  // 创建多个弹窗
+  for (let i = 0; i < 5; i++) {
+    setTimeout(createPopup, i * 10);
+  }
+</script>
+
+</body>
+</html>
